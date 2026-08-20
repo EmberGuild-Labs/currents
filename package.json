@@ -1,0 +1,44 @@
+{
+  "name": "currents",
+  "productName": "Currents",
+  "version": "0.3.0",
+  "description": "A visual, physically accurate circuit simulator.",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node tools/test-engine.js",
+    "shots": "electron tools/shoot.js",
+    "icons": "python3 tools/make_icons.py",
+    "icns": "bash tools/make_icns.sh",
+    "dist": "electron-builder --mac",
+    "postdist": "rm -rf dist/mac dist/mac-arm64",
+    "install-local": "bash tools/install-local.sh"
+  },
+  "build": {
+    "appId": "xyz.proxnode.currents",
+    "productName": "Currents",
+    "directories": { "output": "dist", "buildResources": "build" },
+    "files": ["main.js", "preload.js", "app/**/*"],
+    "mac": {
+      "target": [{ "target": "dmg", "arch": ["arm64", "x64"] }],
+      "category": "public.app-category.education",
+      "icon": "build/icon.icns",
+      "darkModeSupport": true,
+      "identity": null
+    },
+    "dmg": {
+      "title": "${productName}",
+      "window": { "width": 560, "height": 400 },
+      "contents": [
+        { "x": 150, "y": 200, "type": "file" },
+        { "x": 410, "y": 200, "type": "link", "path": "/Applications" }
+      ]
+    }
+  },
+  "author": "Blaise Bergmark",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  }
+}

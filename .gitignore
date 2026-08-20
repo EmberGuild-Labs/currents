@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+
+# Build output — the DMGs are ~100 MB each, past GitHub's file limit.
+# Releases carry the binaries instead.
+dist/
+
+# electron-builder staging (removed by the postdist script, but just in case)
+build/mac/
+build/mac-arm64/
+
+# Generated screenshots — regenerate with `npm run shots`
+build/shots/
+
+# The site lives in its own repo (currents-site)
+website/
+
+# macOS
+.DS_Store
